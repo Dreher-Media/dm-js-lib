@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.15.1](https://github.com/Dreher-Media/dm-js-lib/compare/v1.15.0...v1.15.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* **pagination:** re-paginate lists inside a filter list and handle cancelled animations ([#57](https://github.com/Dreher-Media/dm-js-lib/issues/57)) ([e57eae1](https://github.com/Dreher-Media/dm-js-lib/commit/e57eae14f3aabf9c8fdb2b60a50d076e6368e3ed))
+
 ## [1.15.0](https://github.com/Dreher-Media/dm-js-lib/compare/v1.14.0...v1.15.0) (2026-11-23)
 
 
