@@ -11,6 +11,42 @@ export function getCacheKey(instance: string | null): string {
   return instance || 'default';
 }
 
+/**
+ * The pagination module takes paged-out items out of the DOM. Add them back to
+ * the list's items, so filters and counts cover the whole list.
+ */
+function withPaginatedOutItems(listElement: HTMLElement, items: HTMLElement[]): HTMLElement[] {
+  const getItems = (window as any).paginationAPI?.getItems as
+    | ((list: HTMLElement) => HTMLElement[])
+    | undefined;
+  if (!getItems) return items;
+
+  const paginatedLists = Array.from(
+    listElement.querySelectorAll<HTMLElement>('[data-pagination-list]'),
+  );
+  if (listElement.matches('[data-pagination-list]')) paginatedLists.unshift(listElement);
+  const sourceItems = paginatedLists.flatMap((list) => getItems(list));
+  const detached = sourceItems.filter((item) => !listElement.contains(item));
+  if (detached.length === 0) return items;
+
+  const marked = sourceItems.flatMap((item) => [
+    ...(item.matches('[data-filter-item]') ? [item] : []),
+    ...Array.from(item.querySelectorAll<HTMLElement>('[data-filter-item]')),
+  ]);
+  if (marked.length > 0) {
+    const inDom = Array.from(listElement.querySelectorAll<HTMLElement>('[data-filter-item]'));
+    return Array.from(new Set([...inDom, ...marked]));
+  }
+
+  // Unmarked items are the list's direct children. That only includes paged-out
+  // ones when the filter list is itself the paginated list.
+  if (!listElement.matches('[data-pagination-list]')) return items;
+  const children = Array.from(listElement.children).filter(
+    (child): child is HTMLElement => child instanceof HTMLElement,
+  );
+  return Array.from(new Set([...getItems(listElement), ...children]));
+}
+
 export function updateCache(instance: string | null, listElement: HTMLElement): FilterCache {
   const key = getCacheKey(instance);
   const baseSelector = '[data-filter-count], [data-filter-results]';
@@ -42,6 +78,8 @@ export function updateCache(instance: string | null, listElement: HTMLElement): 
       items = Array.from(fieldItems) as HTMLElement[];
     }
   }
+
+  items = withPaginatedOutItems(listElement, items);
 
   const cache: FilterCache = {
     listElement,
