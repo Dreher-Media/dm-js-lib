@@ -134,20 +134,16 @@ const collectItems = (list: HTMLElement): HTMLElement[] => {
       : Array.from(list.children).filter(
           (node): node is HTMLElement => node instanceof HTMLElement,
         );
-  return source.filter((item) => {
-    if (NON_RENDERED_ITEM_TAGS.has(item.tagName)) return false;
-    if (item.classList.contains('pagination-exclude')) return false;
-    if (item.classList.contains('filter-hidden')) return false;
-    return true;
-  });
+  return source.filter(isSourceItem);
 };
 
-const isRuntimeEligibleItem = (item: HTMLElement): boolean => {
-  if (NON_RENDERED_ITEM_TAGS.has(item.tagName)) return false;
-  if (item.classList.contains('pagination-exclude')) return false;
-  if (item.classList.contains('filter-hidden')) return false;
-  return true;
-};
+// Filtered-out items stay source items, so a later filter change can bring them
+// back. Only rendering skips them.
+const isSourceItem = (item: HTMLElement): boolean =>
+  !NON_RENDERED_ITEM_TAGS.has(item.tagName) && !item.classList.contains('pagination-exclude');
+
+const isRuntimeEligibleItem = (item: HTMLElement): boolean =>
+  isSourceItem(item) && !item.classList.contains('filter-hidden');
 
 const queryByInstance = (selector: string, instanceId: string): HTMLElement[] =>
   Array.from(document.querySelectorAll<HTMLElement>(selector)).filter(
@@ -388,9 +384,12 @@ const runWaapiGroup = (
       delay: Math.max(0, stagger) * index,
       fill: 'both',
     });
-    animation.finished.finally(() => {
+    // `finished` rejects with an AbortError when the animation is cancelled, so
+    // handle both outcomes (`finally` would leave the rejection uncaught).
+    const resetWillChange = (): void => {
       element.style.willChange = '';
-    });
+    };
+    void animation.finished.then(resetWillChange, resetWillChange);
     animations.push(animation);
   });
   return animations;
@@ -965,9 +964,13 @@ const attachFilterHandlers = (): void => {
   const filterLists = document.querySelectorAll<HTMLElement>('[data-filter-list]');
   filterLists.forEach((filterList) => {
     filterList.addEventListener('filter:change', () => {
-      const filterInstanceId = getInstanceId(filterList);
+      // A filter list with its own (or an inherited) instance id is paired with
+      // that instance only. Without one it reaches every list it contains.
+      const pairedId = filterList
+        .closest<HTMLElement>('[data-pagination-instance]')
+        ?.dataset.paginationInstance?.trim();
       instances.forEach((instance) => {
-        if (instance.id !== filterInstanceId) return;
+        if (pairedId && instance.id !== pairedId) return;
         const list = instance.elements.list;
         const relevant =
           filterList === list || filterList.contains(list) || list.contains(filterList);
@@ -1021,6 +1024,14 @@ export const paginationAPI = {
     instances.forEach((instance) => {
       void refreshInstance(instance, false);
     });
+  },
+  /**
+   * Every item of a paginated list, including the ones currently paged or
+   * filtered out of the DOM. Empty if the element is not a paginated list.
+   */
+  getItems(list: HTMLElement): HTMLElement[] {
+    const instance = Array.from(instances.values()).find((entry) => entry.elements.list === list);
+    return instance ? [...(sourceItemsByInstance.get(instance.id) ?? [])] : [];
   },
   getState(instanceId: string | null = null): PaginationInstanceState | undefined {
     return instances.get(instanceId || DEFAULT_INSTANCE_ID);

@@ -78,9 +78,7 @@ Available modes:
     <!-- items -->
   </ul>
 
-  <button data-pagination-control="load-more">
-    Load more
-  </button>
+  <button data-pagination-control="load-more">Load more</button>
 </div>
 ```
 
@@ -102,10 +100,9 @@ You can show pagination status using data attributes:
 
 ```html
 <p>
-  Page <span data-pagination-current-page>1</span>
-  of <span data-pagination-total-pages>1</span>,
-  showing <span data-pagination-visible-items>0</span>
-  of <span data-pagination-total-items>0</span> items
+  Page <span data-pagination-current-page>1</span> of <span data-pagination-total-pages>1</span>,
+  showing <span data-pagination-visible-items>0</span> of
+  <span data-pagination-total-items>0</span> items
 </p>
 ```
 
@@ -119,12 +116,16 @@ Use `data-pagination-instance` to support multiple independent paginations on on
 
 ```html
 <section data-pagination-instance="projects">
-  <ul data-pagination-list>...</ul>
+  <ul data-pagination-list>
+    ...
+  </ul>
   <!-- controls/status automatically scoped to this instance -->
 </section>
 
 <section data-pagination-instance="articles">
-  <ul data-pagination-list>...</ul>
+  <ul data-pagination-list>
+    ...
+  </ul>
 </section>
 ```
 
@@ -137,41 +138,41 @@ Rules:
 
 ### List & Items
 
-| Attribute | Where | Description |
-|----------|-------|-------------|
-| `data-pagination-list` | List container | Marks the list whose children are paginated |
-| `data-pagination-item` | Item elements | Explicitly marks an element as a paginated item |
-| `.pagination-exclude` | Item elements | Excluded from pagination (never counted or hidden) |
+| Attribute              | Where          | Description                                        |
+| ---------------------- | -------------- | -------------------------------------------------- |
+| `data-pagination-list` | List container | Marks the list whose children are paginated        |
+| `data-pagination-item` | Item elements  | Explicitly marks an element as a paginated item    |
+| `.pagination-exclude`  | Item elements  | Excluded from pagination (never counted or hidden) |
 
 If no `data-pagination-item` elements are found inside the list, **all direct children** of the list are treated as items.
 
-Items hidden by the `filter` module via `.filter-hidden` are automatically excluded from pagination.
+Items hidden by the `filter` module via `.filter-hidden` are automatically left out of the pages until a filter change shows them again.
 
 For safety, non-rendered direct children such as `<script>`, `<style>`, `<template>`, `<noscript>`, `<link>`, and `<meta>` are automatically excluded.
 
 ### Modes & Page Size
 
-| Attribute | Values | Default | Description |
-|----------|--------|---------|-------------|
-| `data-pagination-mode` | `"numbers"`, `"load-more"`, `"infinite"` | `"numbers"` | Pagination mode |
-| `data-pagination-page-size` | positive integer | `12` | Number of items per page |
-| `data-pagination-first-page-size` | positive integer | _(unset)_ | Number of items on page 1 (defaults to `data-pagination-page-size`) |
-| `data-pagination-start-page` | positive integer | `1` | Initial page (before URL/storage overrides) |
-| `data-pagination-hide-load-more-when-complete` | `"true"`, `"false"` | `"true"` | Hide the load-more button when everything is visible |
+| Attribute                                      | Values                                   | Default     | Description                                                         |
+| ---------------------------------------------- | ---------------------------------------- | ----------- | ------------------------------------------------------------------- |
+| `data-pagination-mode`                         | `"numbers"`, `"load-more"`, `"infinite"` | `"numbers"` | Pagination mode                                                     |
+| `data-pagination-page-size`                    | positive integer                         | `12`        | Number of items per page                                            |
+| `data-pagination-first-page-size`              | positive integer                         | _(unset)_   | Number of items on page 1 (defaults to `data-pagination-page-size`) |
+| `data-pagination-start-page`                   | positive integer                         | `1`         | Initial page (before URL/storage overrides)                         |
+| `data-pagination-hide-load-more-when-complete` | `"true"`, `"false"`                      | `"true"`    | Hide the load-more button when everything is visible                |
 
 Can be set on the list or on an ancestor with `data-pagination-instance`.
 
 ### Animation
 
-| Attribute | Values | Default | Description |
-|----------|--------|---------|-------------|
-| `data-pagination-animate` | `"true"`, `"false"` | `"true"` | Enable/disable page transition animations |
-| `data-pagination-animation-engine` | `"js"`, `"css"` | `"js"` | Animation engine (`js` uses built-in WAAPI presets) |
-| `data-pagination-animation-style` | `"fade"`, `"slide-up"`, `"slide-left"`, `"scale"`, `"none"` | `"fade"` | Transition style preset |
-| `data-pagination-animation-scope` | `"list"`, `"items"`, `"both"` | `"items"` | Animate list container, items, or both |
-| `data-pagination-animation-duration` | positive integer (ms) | `220` | Transition duration |
-| `data-pagination-animation-stagger` | positive integer (ms) | `30` | Delay between item animations (`items`/`both`) |
-| `data-pagination-animation-easing` | CSS easing string | `cubic-bezier(0.22, 1, 0.36, 1)` | Timing function |
+| Attribute                            | Values                                                      | Default                          | Description                                         |
+| ------------------------------------ | ----------------------------------------------------------- | -------------------------------- | --------------------------------------------------- |
+| `data-pagination-animate`            | `"true"`, `"false"`                                         | `"true"`                         | Enable/disable page transition animations           |
+| `data-pagination-animation-engine`   | `"js"`, `"css"`                                             | `"js"`                           | Animation engine (`js` uses built-in WAAPI presets) |
+| `data-pagination-animation-style`    | `"fade"`, `"slide-up"`, `"slide-left"`, `"scale"`, `"none"` | `"fade"`                         | Transition style preset                             |
+| `data-pagination-animation-scope`    | `"list"`, `"items"`, `"both"`                               | `"items"`                        | Animate list container, items, or both              |
+| `data-pagination-animation-duration` | positive integer (ms)                                       | `220`                            | Transition duration                                 |
+| `data-pagination-animation-stagger`  | positive integer (ms)                                       | `30`                             | Delay between item animations (`items`/`both`)      |
+| `data-pagination-animation-easing`   | CSS easing string                                           | `cubic-bezier(0.22, 1, 0.36, 1)` | Timing function                                     |
 
 Notes:
 
@@ -184,14 +185,14 @@ Notes:
 
 ### Controls
 
-| Attribute | Values | Description |
-|----------|--------|-------------|
-| `data-pagination-control` | `"prev"` | Go to previous page |
-| `data-pagination-control` | `"next"` | Go to next page |
-| `data-pagination-control` | `"first"` | Go to first page |
-| `data-pagination-control` | `"last"` | Go to last page |
+| Attribute                 | Values        | Description                                |
+| ------------------------- | ------------- | ------------------------------------------ |
+| `data-pagination-control` | `"prev"`      | Go to previous page                        |
+| `data-pagination-control` | `"next"`      | Go to next page                            |
+| `data-pagination-control` | `"first"`     | Go to first page                           |
+| `data-pagination-control` | `"last"`      | Go to last page                            |
 | `data-pagination-control` | `"load-more"` | Load next page (load-more / infinite only) |
-| `data-pagination-page` | integer | Go to specific page (numbered mode) |
+| `data-pagination-page`    | integer       | Go to specific page (numbered mode)        |
 
 Behavior:
 
@@ -211,28 +212,28 @@ For `load-more`:
 
 ### Infinite Scroll
 
-| Attribute | Values | Default | Description |
-|----------|--------|---------|-------------|
-| `data-pagination-sentinel` | element | — | Element observed by `IntersectionObserver` to trigger loading the next page |
-| `data-pagination-infinite-offset` | number (0–1) | `0.5` | Observer threshold; smaller loads earlier |
+| Attribute                         | Values       | Default | Description                                                                 |
+| --------------------------------- | ------------ | ------- | --------------------------------------------------------------------------- |
+| `data-pagination-sentinel`        | element      | —       | Element observed by `IntersectionObserver` to trigger loading the next page |
+| `data-pagination-infinite-offset` | number (0–1) | `0.5`   | Observer threshold; smaller loads earlier                                   |
 
 If no sentinel is found, the module will observe the `load-more` button (if present).
 
 ### Status / Meta
 
-| Attribute | Description |
-|----------|-------------|
-| `data-pagination-current-page` | Displays current page number |
-| `data-pagination-total-pages` | Displays total pages |
-| `data-pagination-total-items` | Displays total number of items (after filter) |
-| `data-pagination-visible-items` | Displays currently visible item count |
+| Attribute                       | Description                                   |
+| ------------------------------- | --------------------------------------------- |
+| `data-pagination-current-page`  | Displays current page number                  |
+| `data-pagination-total-pages`   | Displays total pages                          |
+| `data-pagination-total-items`   | Displays total number of items (after filter) |
+| `data-pagination-visible-items` | Displays currently visible item count         |
 
 ### URL & Persistence
 
-| Attribute | Values | Description |
-|----------|--------|-------------|
-| `data-pagination-url` | `"true"` | Sync current page to URL query string (`page_<instance>` key) |
-| `data-pagination-persist` | string key | Persist current page to `localStorage` (`pagination_<key>`) |
+| Attribute                 | Values     | Description                                                   |
+| ------------------------- | ---------- | ------------------------------------------------------------- |
+| `data-pagination-url`     | `"true"`   | Sync current page to URL query string (`page_<instance>` key) |
+| `data-pagination-persist` | string key | Persist current page to `localStorage` (`pagination_<key>`)   |
 
 Order of precedence for the initial page:
 
@@ -245,10 +246,25 @@ Order of precedence for the initial page:
 The pagination module is designed to work seamlessly with the `filter` standalone module:
 
 - Items hidden by the filter (`.filter-hidden`) are automatically excluded from pagination.
-- When a `filter:change` event fires on a `data-filter-list` that is also a pagination list, pagination:
-  - Rebuilds its item list from the DOM.
+- When a `filter:change` event fires on a `data-filter-list`, every paginated list that is that element, is inside it, or contains it:
+  - Rebuilds its item list.
   - Resets to page 1.
   - Reapplies visibility rules.
+- If the `data-filter-list` resolves to a `data-pagination-instance` (its own or an ancestor's), only the list with that instance id is refreshed.
+- The filter covers every item of a paginated list, including paged-out ones, so counts are totals and clearing a filter brings everything back.
+
+One filter list can contain several paginated lists, for example one per year. Give each list its own `data-pagination-instance`, and mark the filterable entries with `data-filter-item`:
+
+```html
+<div data-filter-list>
+  <div data-pagination-list data-pagination-instance="year-2026" data-pagination-mode="infinite">
+    <div data-filter-item data-filter-value="concert">...</div>
+  </div>
+  <div data-pagination-list data-pagination-instance="year-2025" data-pagination-mode="infinite">
+    <div data-filter-item data-filter-value="concert">...</div>
+  </div>
+</div>
+```
 
 Example combined setup:
 
@@ -256,16 +272,15 @@ Example combined setup:
 <div data-filter-instance="projects" data-pagination-instance="projects">
   <!-- Filter controls -->
   <div>
-    <input type="checkbox" data-filter-field="category" value="design"> Design
-    <input type="checkbox" data-filter-field="category" value="development"> Development
+    <input type="checkbox" data-filter-field="category" value="design" /> Design
+    <input type="checkbox" data-filter-field="category" value="development" /> Development
   </div>
 
   <!-- Status -->
   <p>
-    Page <span data-pagination-current-page>1</span>
-    of <span data-pagination-total-pages>1</span>,
-    showing <span data-pagination-visible-items>0</span>
-    of <span data-pagination-total-items>0</span> projects
+    Page <span data-pagination-current-page>1</span> of <span data-pagination-total-pages>1</span>,
+    showing <span data-pagination-visible-items>0</span> of
+    <span data-pagination-total-items>0</span> projects
   </p>
 
   <!-- Filter + Pagination list -->
@@ -306,6 +321,9 @@ paginationAPI.prev(null);
 
 // Refresh pagination after DOM changes
 paginationAPI.refresh(null);
+
+// Every item of a list, including paged-out ones
+paginationAPI.getItems(document.querySelector('[data-pagination-list]'));
 
 // Read current state
 const state = paginationAPI.getState(null);
@@ -419,7 +437,9 @@ CSS-engine custom example:
 ```css
 .pagination-item-enter-active,
 .pagination-item-exit-active {
-  transition: opacity var(--pagination-anim-duration), transform var(--pagination-anim-duration);
+  transition:
+    opacity var(--pagination-anim-duration),
+    transform var(--pagination-anim-duration);
 }
 
 .pagination-item-enter {
@@ -468,5 +488,4 @@ Include the standalone script from a CDN:
 - Works with any HTML structure; your CMS just needs to output the right attributes.
 - Designed to be independent of Webflow CMS while still fitting naturally into Webflow-built layouts.
 - Integrates with the `filter` standalone module via DOM classes and custom events.
-- Safe to call `Pagination.initPagination()` multiple times (subsequent calls refresh existing instances). 
-
+- Safe to call `Pagination.initPagination()` multiple times (subsequent calls refresh existing instances).
